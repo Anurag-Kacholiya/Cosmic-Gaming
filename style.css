@@ -1,0 +1,77 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden; /* Prevent scrollbars from appearing */
+    background-color: #111827; /* Dark background */
+}
+#game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+canvas {
+    display: block;
+}
+/* Styling for the UI elements */
+.overlay-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Let clicks pass through to canvas unless on a UI element */
+    color: white;
+}
+.ui-element {
+    pointer-events: auto; /* Allow interaction with UI elements */
+}
+.scoreboard {
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.frame {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+.frame:last-child {
+    border-right: none;
+}
+.throw-box {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.875rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+.throw-box:first-child {
+    border-left: none;
+}
+#message-box {
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+/* Power meter styles */
+#power-meter-container {
+    position: absolute;
+    bottom: 80px; /* Adjusted position */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 25px;
+    background-color: rgba(0,0,0,0.5);
+    border: 2px solid #fff;
+    border-radius: 15px;
+    display: none; /* Hidden by default */
+    padding: 2px;
+}
+#power-meter-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #4ade80, #facc15, #f87171);
+    border-radius: 12px;
+    /* colour : #9500ff; */
+}
+
